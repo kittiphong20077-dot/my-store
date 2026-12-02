@@ -11,9 +11,8 @@ import * as schema from "@/db/schema";
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   emailAndPassword: { enabled: true },
-  plugins: [
-        openAPI(), ],
-        socialProviders: {
+  plugins: [openAPI(), ],
+  socialProviders: {
     // เข้าสู่ระบบด้วย Google — สองค่านี้ได้จาก Google Cloud Console (Lab 3 Part G)
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID ?? "",
